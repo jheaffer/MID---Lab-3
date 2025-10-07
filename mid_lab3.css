@@ -1,0 +1,221 @@
+/* CSS Variables for Consistent Styling */
+:root {
+    --color-primary-dark: #1f2937; /* Header/Nav Background (Dark Gray) */
+    --color-primary-light: #f7f7f7; /* Body Background (Light Gray) */
+    --color-surface: #ffffff; /* Container Background (White) */
+    --color-content-bg: #f9fafb; /* Sidebar Background (Off-White) */
+    --color-text-dark: #111827; /* Main Text (Near Black) */
+    --color-text-light: #e5e7eb; /* Footer Text (Very Light Gray) */
+    --color-blue: #2563eb; /* Primary Accent Blue */
+    --color-green: #10b981; 
+}
+
+/* --- Base & Structure --- */
+body {
+    font-family: 'Inter', sans-serif; 
+    background-color: var(--color-primary-light);
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 0;
+}
+
+#container {
+    max-width: 1280px;
+    margin: 0 auto;
+    background-color: var(--color-surface);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* --- Header and Footer --- */
+#header {
+    background-color: var(--color-primary-dark);
+    padding: 1rem;
+}
+#header img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+}
+
+#footer {
+    background-color: var(--color-primary-dark);
+    color: var(--color-text-light);
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+/* --- Main Content Layout (Mobile First) --- */
+#body-content {
+    display: flex;
+    flex-direction: column; /* Stacks vertically on mobile */
+}
+
+/* --- Left Navigation Bar --- */
+#left-content {
+    width: 100%;
+    background-color: #111827;
+    color: var(--color-surface);
+    padding: 1rem;
+    border-top-left-radius: 12px;
+}
+#left-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Horizontal links on small screens */
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+#left-content li {
+    flex-shrink: 0;
+}
+#left-content a {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    transition: background-color 0.15s;
+    text-decoration: none;
+    color: inherit;
+}
+/* Active link style - set for index.html (Home) */
+#left-content a[href="index.html"] {
+    background-color: #374151;
+}
+#left-content a:hover {
+    background-color: #4b5563;
+}
+#left-content span {
+    margin-right: 0.5rem;
+}
+
+/* --- Center Main Content --- */
+#center-content {
+    flex-grow: 1;
+    padding: 1.5rem;
+    line-height: 1.6;
+}
+#center-content h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--color-text-dark);
+    border-bottom: 3px solid #e5e7eb;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+}
+#center-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #374151; 
+    padding-top: 1rem;
+}
+#center-content h3 { /* Style for Key Programming Concepts title */
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #374151;
+    margin-top: 1rem;
+}
+#center-content p {
+    color: #4b5563; 
+}
+.post-meta {
+    color: #555; 
+    font-size: 0.9rem; 
+    margin-bottom: 1.5rem;
+}
+
+/* Custom styling for the list items (p tags inside ul) */
+#center-content ul {
+    list-style: none; /* remove default list style */
+    padding-left: 0;
+    margin-top: 0.5rem;
+}
+#center-content ul p {
+    position: relative;
+    padding-left: 1.5rem; /* Space for a custom bullet */
+    margin-bottom: 0.5rem;
+    background-color: #f9fafb; /* Light background for separation */
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+#center-content ul p:before {
+    content: "•"; /* Custom bullet */
+    color: var(--color-blue);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+
+/* --- Right Sidebar --- */
+#right-content {
+    width: 100%;
+    background-color: var(--color-content-bg);
+    padding: 1.5rem;
+    border-left: 1px solid #e5e7eb;
+    line-height: 1.5;
+    border-bottom-right-radius: 12px;
+}
+#right-content h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+#right-content p {
+    color: #4b5563; /* Ensure sidebar p tags are styled */
+}
+/* Style for the 'New to this?' quick link box */
+#right-content > p:first-of-type {
+    background-color: #fffbeb;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #fde68a;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+/* Style for the "Latest Post:" title */
+#right-content > p:nth-child(3) {
+    font-weight: 600;
+    margin-top: 1rem;
+    color: #4b5563; 
+    margin-bottom: 0.25rem;
+}
+
+#right-content a {
+    color: var(--color-blue);
+    text-decoration: underline;
+    display: block;
+    transition: color 0.15s;
+}
+#right-content a:hover {
+    color: #1e40af;
+}
+
+/* --- Desktop/Tablet Styles (Media Query) --- */
+@media (min-width: 768px) {
+    #body-content {
+        flex-direction: row; /* Layout is horizontal on wider screens */
+    }
+    #left-content {
+        width: 224px; 
+        border-top-right-radius: 0;
+    }
+    #left-content ul {
+        flex-direction: column; /* Vertical links on desktop */
+        gap: 0.5rem;
+    }
+    #right-content {
+        width: 256px; 
+        border-bottom-left-radius: 0;
+    }
+}
